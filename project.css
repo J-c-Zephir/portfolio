@@ -490,7 +490,7 @@ body.project { background: var(--bg); }
 /* petit badge « boucle » sur les vidéos */
 .step__media .is-loop { position: relative; }
 .step__media .is-loop::after {
-  content: "● Extrait";
+  content: "• Extrait";
   position: absolute;
   top: 10px;
   left: 10px;
@@ -725,3 +725,12 @@ body.project { background: var(--bg); }
   backdrop-filter: blur(6px);
 }
 .vsound[hidden] { display: none; }
+
+/* Mode léger (téléphones) : apparition par fondu, sans flou */
+.lite .p-grid figure[data-reveal],
+.lite .step__media figure[data-reveal] { filter: none; }
+.lite .prose .hidden__image { filter: none; }
+.lite .synmix::before { filter: none; opacity: .35; }
+.lite .vsound { -webkit-backdrop-filter: none; backdrop-filter: none; background: #121212; }
+/* les blocs animés ne tournent que quand ils sont à l'écran */
+.synrules.is-off li * { animation-play-state: paused !important; }

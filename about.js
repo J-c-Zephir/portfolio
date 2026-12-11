@@ -66,7 +66,7 @@ function tick() {
   cur.dx = dx;
   logo.style.translate = `${dx.toFixed(1)}px 0`;
   logoBlur.setAttribute("stdDeviation", `${Math.min(v * 0.6, 14).toFixed(2)} 0`);
-  logoIn.style.filter = v > 0.3 ? "url(#logoblur)" : "";
+  logoIn.style.filter = v > 0.3 && !lite ? "url(#logoblur)" : "";
   photo.style.visibility = window.scrollY > spacer.offsetHeight + 40 ? "hidden" : "";
   const done = Math.abs(t.s - cur.s) < 0.0005 && Math.abs(t.top - cur.top) < 0.002;
   raf = done ? null : requestAnimationFrame(tick);

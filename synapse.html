@@ -22,7 +22,7 @@
 
   <!-- Image principale : la vidéo du projet, avec l'image d'en-tête comme aperçu -->
   <section class="p-hero">
-    <div class="player" id="main-player" data-label="Lire la vidéo" data-poster="assets/png/synapse12.jpg" data-yt="GTYOYnzdigc"></div>
+    <div class="player" id="main-player" data-label="Lire la vidéo" data-poster="assets/web/synapse12.jpg" data-yt="GTYOYnzdigc"></div>
     <p class="p-hero__hint">Cliquer pour regarder</p>
   </section>
 
@@ -39,7 +39,7 @@
       <h2>Année</h2>
       <p class="p-year">2026</p>
       <p class="p-dates">Du 26 février au 1<sup>er</sup> mars</p>
-      <button type="button" class="pill" data-play="#main-player">▶ Voir la vidéo</button>
+      <button type="button" class="pill" data-play="#main-player"><i class="ic ic-play" aria-hidden="true"></i>Voir la vidéo</button>
     </div>
     <div>
       <h2>Mon rôle</h2>
@@ -55,8 +55,8 @@
     <div class="col-awards">
       <h2>Presse &amp; diffusion</h2>
       <ul class="awards">
-        <li><span>2026</span><span><a href="https://www.newswire.ca/fr/news-releases/avec-l-uqam-la-nuit-blanche-dans-le-quartier-latin-sera-festive-et-creative-813135262.html" target="_blank" rel="noopener">Communiqué de l’UQAM (Newswire) : Synapse à la Nuit blanche dans le Quartier latin ↗</a></span><span>Presse</span></li>
-        <li><span>2026</span><span><a href="https://lepetitjournal.com/montreal/28-fevrier-nuit-blanche-uqam-435758" target="_blank" rel="noopener">Le Petit Journal Montréal : « Nuit blanche, l’UQAM illumine le Quartier latin » ↗</a></span><span>Presse</span></li>
+        <li><span>2026</span><span><a href="https://www.newswire.ca/fr/news-releases/avec-l-uqam-la-nuit-blanche-dans-le-quartier-latin-sera-festive-et-creative-813135262.html" target="_blank" rel="noopener">Communiqué de l’UQAM (Newswire) : Synapse à la Nuit blanche dans le Quartier latin <i class="ic ic-ne" aria-hidden="true"></i></a></span><span>Presse</span></li>
+        <li><span>2026</span><span><a href="https://lepetitjournal.com/montreal/28-fevrier-nuit-blanche-uqam-435758" target="_blank" rel="noopener">Le Petit Journal Montréal : « Nuit blanche, l’UQAM illumine le Quartier latin » <i class="ic ic-ne" aria-hidden="true"></i></a></span><span>Presse</span></li>
       </ul>
     </div>
   </section>
@@ -94,7 +94,7 @@
             <li class="r-sym"><svg viewBox="0 0 300 92" aria-hidden="true"><ellipse class="glow" cx="150" cy="46" rx="70" ry="22"/><path class="wa" d="M0 46C40 16 80 16 120 46S200 76 240 46 280 16 300 30"/><path class="wb" d="M0 46C40 76 80 76 120 46S200 16 240 46 280 76 300 62"/></svg><div><b>Symbiose</b><p>Au juste milieu, une animation se déclenche. Après une minute sans action, les deux strates acceptent leur équilibre et se fondent.</p></div></li>
           </ul></figure>
           <figure class="w5" data-reveal><img src="assets/web/synapse7.jpg" data-full="assets/png/synapse7.jpg" alt="Câbles lumineux orange qui serpentent au sol" loading="lazy" decoding="async"></figure>
-          <figure class="w7 dn" data-reveal><img src="assets/web/synapse3.jpg" data-full="assets/png/synapse3.jpg" alt="Réseau de câbles lumineux au sol" loading="lazy" decoding="async"></figure>
+          <figure class="w7 dn" data-reveal><img src="assets/web/synapse3.jpg" srcset="assets/web/sm/synapse3.jpg 900w, assets/web/synapse3.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse3.jpg" alt="Réseau de câbles lumineux au sol" loading="lazy" decoding="async"></figure>
         </div>
       </li>
 
@@ -137,7 +137,7 @@
             <button type="button" data-src="assets/audio/synapse/noeud/call-1.wav" style="--c:var(--supra)"><i></i><b>Appel</b><span>Strate en manque</span></button>
             <button type="button" data-src="assets/audio/synapse/noeud/energy_transfer_2.wav"><i></i><b>Transfert</b><span>Un rhizome se connecte</span></button>
           </div><figcaption>Cliquer pour écouter</figcaption></figure>
-          <figure class="w5 o2" data-reveal><video data-autosound src="assets/video/synapse_noeud_ebauche.mp4" controls playsinline loop preload="metadata" poster="assets/web/synapse_noeud_ebauche.jpg" aria-label="Première ébauche du nœud, avec le son"></video><button type="button" class="vsound" hidden>🔊 Activer le son</button><figcaption>Première ébauche du nœud · À écouter avec le son</figcaption></figure>
+          <figure class="w5 o2" data-reveal><video data-autosound src="assets/video/synapse_noeud_ebauche.mp4" controls playsinline loop preload="metadata" poster="assets/web/synapse_noeud_ebauche.jpg" aria-label="Première ébauche du nœud, avec le son"></video><button type="button" class="vsound" hidden><i class="ic ic-sound" aria-hidden="true"></i> Activer le son</button><figcaption>Première ébauche du nœud · À écouter avec le son</figcaption></figure>
         </div>
       </li>
 
@@ -148,10 +148,10 @@
           <p>J'ai coordonné, avec Noémie Poirier, les séances photo de l'équipe de création qui ont servi à la promotion du projet : un portrait de chaque membre de l'équipe, devant le décor du biome.</p>
         </div>
         <div class="step__media" data-lightbox>
-          <figure class="w6" data-reveal><img src="assets/web/synapse_portrait_jc.jpg" data-full="assets/png/synapse_portrait_jc.jpg" alt="Portrait promotionnel de Jean-Christophe Zephir devant le décor de Synapse" loading="lazy" decoding="async"></figure>
-          <figure class="w6 dn" data-reveal><img src="assets/web/synapse_portrait_noemie.jpg" data-full="assets/png/synapse_portrait_noemie.jpg" alt="Portrait promotionnel de Noémie Poirier devant le décor de Synapse" loading="lazy" decoding="async"></figure>
-          <figure class="w5 o2" data-reveal><img src="assets/web/synapse_bts_selection.jpg" alt="Les portraits de toute l'équipe à l'écran pendant la sélection" loading="lazy" decoding="async"><figcaption>Dans les coulisses : la sélection des portraits</figcaption></figure>
-          <figure class="w5 dn" data-reveal><img src="assets/web/synapse_thumbnail.jpg" data-full="assets/png/synapse_thumbnail.jpg" alt="Photo promotionnelle : mains et objets lumineux" loading="lazy" decoding="async"></figure>
+          <figure class="w6" data-reveal><img src="assets/web/synapse_portrait_jc.jpg" srcset="assets/web/sm/synapse_portrait_jc.jpg 900w, assets/web/synapse_portrait_jc.jpg 1400w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse_portrait_jc.jpg" alt="Portrait promotionnel de Jean-Christophe Zephir devant le décor de Synapse" loading="lazy" decoding="async"></figure>
+          <figure class="w6 dn" data-reveal><img src="assets/web/synapse_portrait_noemie.jpg" srcset="assets/web/sm/synapse_portrait_noemie.jpg 900w, assets/web/synapse_portrait_noemie.jpg 1400w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse_portrait_noemie.jpg" alt="Portrait promotionnel de Noémie Poirier devant le décor de Synapse" loading="lazy" decoding="async"></figure>
+          <figure class="w5 o2" data-reveal><img src="assets/web/synapse_bts_selection.jpg" srcset="assets/web/sm/synapse_bts_selection.jpg 900w, assets/web/synapse_bts_selection.jpg 1440w" sizes="(max-width: 760px) 80vw, 1600px" alt="Les portraits de toute l'équipe à l'écran pendant la sélection" loading="lazy" decoding="async"><figcaption>Dans les coulisses : la sélection des portraits</figcaption></figure>
+          <figure class="w5 dn" data-reveal><img src="assets/web/synapse_thumbnail.jpg" srcset="assets/web/sm/synapse_thumbnail.jpg 900w, assets/web/synapse_thumbnail.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse_thumbnail.jpg" alt="Photo promotionnelle : mains et objets lumineux" loading="lazy" decoding="async"></figure>
         </div>
       </li>
 
@@ -162,9 +162,9 @@
           <p>Synapse a été présenté du 26 février au 1<sup>er</sup> mars 2026 dans la cour du clocher de l'UQAM, gratuitement et ouvert à tout le monde. Le 28 février, en partenariat avec Lumino et le Quartier des spectacles, l'installation faisait partie de la Nuit blanche, de 19 h à 1 h.</p>
         </div>
         <div class="step__media" data-lightbox>
-          <figure class="w5" data-reveal><img src="assets/web/synapse13.jpg" data-full="assets/png/synapse13.jpg" alt="Synapse la nuit, projections sur le clocher" loading="lazy" decoding="async"><figcaption>Photo : Loïc Delorme</figcaption></figure>
-          <figure class="w5 dn" data-reveal><img src="assets/web/synapse14.jpg" data-full="assets/png/synapse14.jpg" alt="Synapse la nuit, structures lumineuses" loading="lazy" decoding="async"></figure>
-          <figure class="w8 o2" data-reveal><img src="assets/web/synapse12.jpg" data-full="assets/png/synapse12.jpg" alt="Visiteurs dans la cour pendant la Nuit blanche" loading="lazy" decoding="async"></figure>
+          <figure class="w5" data-reveal><img src="assets/web/synapse13.jpg" srcset="assets/web/sm/synapse13.jpg 900w, assets/web/synapse13.jpg 1066w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse13.jpg" alt="Synapse la nuit, projections sur le clocher" loading="lazy" decoding="async"><figcaption>Photo : Noémie Poirier et Elisabeth Martineau</figcaption></figure>
+          <figure class="w5 dn" data-reveal><img src="assets/web/synapse14.jpg" srcset="assets/web/sm/synapse14.jpg 900w, assets/web/synapse14.jpg 1066w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse14.jpg" alt="Synapse la nuit, structures lumineuses" loading="lazy" decoding="async"></figure>
+          <figure class="w8 o2" data-reveal><img src="assets/web/synapse12.jpg" srcset="assets/web/sm/synapse12.jpg 900w, assets/web/synapse12.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse12.jpg" alt="Visiteurs dans la cour pendant la Nuit blanche" loading="lazy" decoding="async"></figure>
         </div>
       </li>
     </ol>
@@ -177,7 +177,7 @@
       <ul>
         <li>Finissantes et finissants du bac en médias interactifs, UQAM</li>
         <li>Coordination photo : Noémie Poirier et Jean-Christophe Zephir</li>
-        <li>Photos de la Nuit blanche : Loïc Delorme</li>
+        <li>Photos de la Nuit blanche : Noémie Poirier et Elisabeth Martineau</li>
       </ul>
     </div>
     <div>
@@ -191,7 +191,7 @@
     <div class="col-awards">
       <h2>Écouter</h2>
       <ul class="awards">
-        <li><span>2026</span><span><a href="https://soundcloud.com/jonnyz-king/sets/synapse" target="_blank" rel="noopener">Synapse — conception sonore ↗</a></span><span>SoundCloud</span></li>
+        <li><span>2026</span><span><a href="https://soundcloud.com/jonnyz-king/sets/synapse" target="_blank" rel="noopener">Synapse — conception sonore <i class="ic ic-ne" aria-hidden="true"></i></a></span><span>SoundCloud</span></li>
       </ul>
     </div>
   </section>
@@ -199,33 +199,33 @@
   <section class="p-gallery">
     <p class="p-gallery__head"><span>Images</span><span>16 photos</span></p>
     <div class="p-grid" data-lightbox>
-      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse1.jpg" data-full="assets/png/synapse1.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse2.jpg" data-full="assets/png/synapse2.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse5.jpg" data-full="assets/png/synapse5.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse3.jpg" data-full="assets/png/synapse3.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse4.jpg" data-full="assets/png/synapse4.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse_thumbnail.jpg" data-full="assets/png/synapse_thumbnail.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse6.jpg" data-full="assets/png/synapse6.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse1.jpg" srcset="assets/web/sm/synapse1.jpg 900w, assets/web/synapse1.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse1.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse2.jpg" srcset="assets/web/sm/synapse2.jpg 900w, assets/web/synapse2.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse2.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse5.jpg" srcset="assets/web/sm/synapse5.jpg 900w, assets/web/synapse5.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse5.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse3.jpg" srcset="assets/web/sm/synapse3.jpg 900w, assets/web/synapse3.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse3.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse4.jpg" srcset="assets/web/sm/synapse4.jpg 900w, assets/web/synapse4.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse4.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse_thumbnail.jpg" srcset="assets/web/sm/synapse_thumbnail.jpg 900w, assets/web/synapse_thumbnail.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse_thumbnail.jpg" alt="Alpha de l&#x27;installation Synapse" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse6.jpg" srcset="assets/web/sm/synapse6.jpg 900w, assets/web/synapse6.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse6.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
       <figure data-reveal style="--r:0.545"><img src="assets/web/synapse7.jpg" data-full="assets/png/synapse7.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
       <figure data-reveal style="--r:0.539"><img src="assets/web/synapse8.jpg" data-full="assets/png/synapse8.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse9.jpg" data-full="assets/png/synapse9.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse10.jpg" data-full="assets/png/synapse10.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse11.jpg" data-full="assets/png/synapse11.jpg" alt="Synapse pendant la Nuit blanche, photo de Loïc Delorme" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse12.jpg" data-full="assets/png/synapse12.jpg" alt="Synapse pendant la Nuit blanche, photo de Loïc Delorme" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:0.667"><img src="assets/web/synapse13.jpg" data-full="assets/png/synapse13.jpg" alt="Synapse pendant la Nuit blanche, photo de Loïc Delorme" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:0.667"><img src="assets/web/synapse14.jpg" data-full="assets/png/synapse14.jpg" alt="Synapse pendant la Nuit blanche, photo de Loïc Delorme" loading="lazy" decoding="async"></figure>
-      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse15.jpg" data-full="assets/png/synapse15.jpg" alt="Synapse pendant la Nuit blanche, photo de Loïc Delorme" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse9.jpg" srcset="assets/web/sm/synapse9.jpg 900w, assets/web/synapse9.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse9.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.777"><img src="assets/web/synapse10.jpg" srcset="assets/web/sm/synapse10.jpg 900w, assets/web/synapse10.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse10.jpg" alt="Installation Synapse dans la cour du clocher de l&#x27;UQAM" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse11.jpg" srcset="assets/web/sm/synapse11.jpg 900w, assets/web/synapse11.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse11.jpg" alt="Synapse pendant la Nuit blanche, photo de Noémie Poirier et Elisabeth Martineau" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse12.jpg" srcset="assets/web/sm/synapse12.jpg 900w, assets/web/synapse12.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse12.jpg" alt="Synapse pendant la Nuit blanche, photo de Noémie Poirier et Elisabeth Martineau" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:0.667"><img src="assets/web/synapse13.jpg" srcset="assets/web/sm/synapse13.jpg 900w, assets/web/synapse13.jpg 1066w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse13.jpg" alt="Synapse pendant la Nuit blanche, photo de Noémie Poirier et Elisabeth Martineau" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:0.667"><img src="assets/web/synapse14.jpg" srcset="assets/web/sm/synapse14.jpg 900w, assets/web/synapse14.jpg 1066w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse14.jpg" alt="Synapse pendant la Nuit blanche, photo de Noémie Poirier et Elisabeth Martineau" loading="lazy" decoding="async"></figure>
+      <figure data-reveal style="--r:1.500"><img src="assets/web/synapse15.jpg" srcset="assets/web/sm/synapse15.jpg 900w, assets/web/synapse15.jpg 1600w" sizes="(max-width: 760px) 80vw, 1600px" data-full="assets/png/synapse15.jpg" alt="Synapse pendant la Nuit blanche, photo de Noémie Poirier et Elisabeth Martineau" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
   <a class="p-next" href="specto.html">
     <span class="p-next__label">Projet suivant — Installations interactives</span>
     <span class="p-next__title">SPECTO</span>
-    <img class="p-next__img" src="assets/thumbs/specto.jpg" alt="">
+    <img class="p-next__img" src="assets/thumbs/specto.jpg" alt="" loading="lazy" decoding="async">
   </a>
 
   <footer class="bar">
-    <div class="bar__left"><a href="index.html">← Accueil</a><span class="sep">|</span><span>© <span class="year">2026</span> Jean-Christophe Zephir</span></div>
+    <div class="bar__left"><a href="index.html"><i class="ic ic-w" aria-hidden="true"></i> Accueil</a><span class="sep">|</span><span>© <span class="year">2026</span> Jean-Christophe Zephir</span></div>
     <div class="bar__right">
       <a href="https://www.linkedin.com/in/jean-christophe-zephir-ba1202251/" target="_blank" rel="noopener">LinkedIn</a>
       <span class="sep">|</span>

@@ -247,6 +247,11 @@
     render(); draw();
   }
 
+  /* les blocs animés du concept ne tournent que quand ils sont visibles */
+  document.querySelectorAll(".synrules").forEach((el) => {
+    new IntersectionObserver(([en]) => el.classList.toggle("is-off", !en.isIntersecting)).observe(el);
+  });
+
   /* warp au survol (même effet que le reste du site) */
   const warp = (el, o) => { try { window.makeWarp?.(el, { blur: false, magnet: 0, ...o }); } catch (e) {} };
   document.querySelectorAll(".synrules li").forEach((el) => warp(el, { radius: 170, scale: 70, freq: 0.03 }));

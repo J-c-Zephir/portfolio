@@ -786,3 +786,48 @@ html.lbx-open::-webkit-scrollbar { display: none; }
   body:not(.is-ready) .card, .strip__track.is-entering .card { opacity: 1; transform: none; }
 }
 
+
+/* --------------------------------------------------------------------------
+   Icônes (flèches, lecture, étoile, son) : dessinées en SVG plutôt qu'en
+   caractères, pour qu'elles s'affichent pareil partout (iPhone compris :
+   iOS remplace certains symboles par des emojis, ou ne les affiche pas)
+   -------------------------------------------------------------------------- */
+:root {
+  --ic-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17 17 7M9 7h8v8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H5M11 6l-6 6 6 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E");
+  --ic-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1c.6 6.2 4.8 10.4 11 11-6.2.6-10.4 4.8-11 11-.6-6.2-4.8-10.4-11-11 6.2-.6 10.4-4.8 11-11z'/%3E%3C/svg%3E");
+  --ic-sound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.ic {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  vertical-align: -.06em;
+  background: currentColor;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+  font-style: normal;
+}
+.ic-ne { --m: var(--ic-ne); }
+.ic-e { --m: var(--ic-e); }
+.ic-w { --m: var(--ic-w); }
+.ic-play { --m: var(--ic-play); width: .7em; height: .7em; vertical-align: -.02em; }
+.ic-star { --m: var(--ic-star); }
+.ic-sound { --m: var(--ic-sound); width: 1em; height: 1em; vertical-align: -.15em; }
+
+/* --------------------------------------------------------------------------
+   Mode léger (téléphones et tablettes) : on garde les mouvements, on retire
+   les flous, qui font ramer les appareils plus vieux
+   -------------------------------------------------------------------------- */
+.lite .card__img,
+.lite .strip__track.is-blurring .card__img { filter: none; }
+.lite .play { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0000004d; }
+.lite .mnu__preview,
+.lite .mnu__preview .vid,
+.lite .lbx img { filter: none !important; }
+html.lite::view-transition-old(root) { animation-name: pt-out-lite; }
+html.lite::view-transition-new(root) { animation-name: pt-in-lite; }
+@keyframes pt-out-lite { to { opacity: 0; transform: scale(.97); } }
+@keyframes pt-in-lite { from { opacity: 0; transform: translateY(40px) scale(1.02); } }

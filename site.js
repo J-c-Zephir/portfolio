@@ -44,9 +44,23 @@ const SOCIALS = [
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = window.matchMedia("(hover: hover)").matches;
+// Mode « léger » sur téléphones et tablettes : mêmes animations, mais sans
+// les filtres SVG ni les flous (très coûteux pour les appareils plus vieux)
+const lite = !canHover || window.matchMedia("(max-width: 760px)").matches;
+if (lite) document.documentElement.classList.add("lite");
 const isExternal = (href) => /^https?:/.test(href);
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Miniatures : une version réduite (assets/thumbs/sm/) pour les petits écrans
+const smSrcset = (src) => (/^assets\/thumbs\/[^/]+\.jpg$/.test(src)
+  ? ` srcset="${src.replace("assets/thumbs/", "assets/thumbs/sm/")} 720w, ${src} 1400w" sizes="(max-width: 760px) 60vw, 22vw"`
+  : "");
+// Grandes images (en-têtes, aperçus vidéo) : version 900 px pour les téléphones
+const bigSrcset = (src) => (/^assets\/hero\/[^/]+\.jpg$/.test(src)
+  ? ` srcset="${src.replace("assets/hero/", "assets/hero/sm/")} 1400w, ${src} 2400w" sizes="(max-width: 760px) 140vw, 100vw"`
+  : /^assets\/web\/[^/]+\.jpg$/.test(src)
+  ? ` srcset="${src.replace("assets/web/", "assets/web/sm/")} 900w, ${src} 1600w" sizes="(max-width: 760px) 140vw, 100vw"`
+  : "");
 
 /* --------------------------------------------------------------------------
    Texte brouillé
@@ -480,7 +494,7 @@ function createStrip(root, opts) {
     return `
       <${tag} class="card" ${attrs} ${clone ? 'aria-hidden="true" tabindex="-1"' : ""} style="--delay:${(i % 10) * 0.085}s;--tilt:${i % 2 ? 6 : -6}deg">
         <div class="card__media">
-          <div class="card__img"><img src="${p.src}" alt="${clone ? "" : p.title}" loading="${clone ? "lazy" : "eager"}" decoding="async" draggable="false"></div>
+          <div class="card__img"><img src="${p.src}"${smSrcset(p.src)} alt="${clone ? "" : p.title}" loading="${clone || i > 5 ? "lazy" : "eager"}" decoding="async" draggable="false"></div>
           <div class="card__info">
             <p class="card__title">${p.title}</p>
             <p class="card__cat">${p.cat || ""}</p>
@@ -540,7 +554,7 @@ function createStrip(root, opts) {
     return (dFilters[n] = { id, disp: f.querySelector("feDisplacementMap"), turb: f.querySelector("feTurbulence") });
   }
   function distortIn() {
-    if (reduceMotion || !document.body.classList.contains("is-ready")) return;
+    if (reduceMotion || lite || !document.body.classList.contains("is-ready")) return;
     const vw = window.innerWidth;
     const list = [];
     cards.forEach((card, i) => {
@@ -700,7 +714,7 @@ function createStrip(root, opts) {
         const z = -d * d * 160 + s.lift * 70;
         // courbe raide : presque net au milieu, plein flou seulement tout au bord
         const edge = Math.max(0, (d - 0.28) / 0.72);
-        const dof = hovered === i ? 0 : edge * edge * edge * 3;
+        const dof = hovered === i || lite ? 0 : edge * edge * edge * 3;
         if (Math.abs(dof - s.dof) > 0.05) {
           s.dof = dof;
           imgs[i].style.setProperty("--dof", `${dof.toFixed(2)}px`);
@@ -711,7 +725,7 @@ function createStrip(root, opts) {
     }
 
     // Flou de mouvement horizontal selon la vitesse
-    const want = reduceMotion ? 0 : clamp(Math.abs(velocity) * 0.25, 0, 7);
+    const want = reduceMotion || lite ? 0 : clamp(Math.abs(velocity) * 0.25, 0, 7);
     blurAmt += (want - blurAmt) * 0.18;
     if (blurAmt > 0.35) {
       blurNode.setAttribute("stdDeviation", `${blurAmt.toFixed(2)} 0`);
@@ -749,7 +763,7 @@ function initPlayers(scope = document) {
     el.setAttribute("role", "button");
     el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", el.dataset.label || "Lire la vidéo");
-    el.insertAdjacentHTML("afterbegin", `${poster ? `<img src="${poster}" alt="" loading="lazy">` : ""}${PLAY_HTML}`);
+    el.insertAdjacentHTML("afterbegin", `${poster ? `<img src="${poster}"${bigSrcset(poster)} alt="" loading="lazy">` : ""}${PLAY_HTML}`);
     const img = el.querySelector("img");
     if (img && yt && !el.dataset.poster) img.addEventListener("error", () => { img.src = `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`; }, { once: true });
 
@@ -989,7 +1003,7 @@ function openLightbox(src, alt = "") {
     lbx.className = "lbx";
     lbx.setAttribute("role", "dialog");
     lbx.setAttribute("aria-modal", "true");
-    lbx.innerHTML = `<img alt=""><button type="button">Fermer ✕</button>`;
+    lbx.innerHTML = `<img alt=""><button type="button">Fermer ×</button>`;
     document.body.appendChild(lbx);
     const close = () => { lbx.classList.remove("is-on"); document.documentElement.classList.remove("lbx-open"); };
     lbx.addEventListener("click", close);
@@ -1180,6 +1194,12 @@ function makeWarp(el, o = {}) {
    -------------------------------------------------------------------------- */
 function dissolveIn(el, delay = 0) {
   if (reduceMotion) { el.style.opacity = ""; return; }
+  if (lite) {
+    // version légère : simple fondu, sans filtre
+    el.style.transition = `opacity .7s ease ${delay}ms`;
+    requestAnimationFrame(() => { el.style.opacity = ""; });
+    return;
+  }
   el._dissolving = true;
   const id = `zd${fxN++}`;
   fxSvg().insertAdjacentHTML("beforeend", `

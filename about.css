@@ -257,7 +257,7 @@ body.about .bar.ah__bar.is-on { pointer-events: auto; }
   color: var(--on-accent);
   transform: rotate(var(--r)) scale(1.08);
 }
-.box--services .box__list li:hover::after { content: " ✦"; }
+.box--services .box__list li:hover::after { content: ""; display: inline-block; width: .62em; height: .62em; margin-left: .35em; vertical-align: .05em; background: currentColor; -webkit-mask: var(--ic-star) center / contain no-repeat; mask: var(--ic-star) center / contain no-repeat; }
 
 /* Même petit effet au survol : distinctions, parcours et outils */
 .box--tools .box__list li,
@@ -281,7 +281,7 @@ body.about .bar.ah__bar.is-on { pointer-events: auto; }
   transform: rotate(var(--r)) scale(1.08);
 }
 .box--tools .box__list li:hover::after,
-.box__rows li:hover b::after { content: " ✦"; }
+.box__rows li:hover b::after { content: ""; display: inline-block; width: .62em; height: .62em; margin-left: .35em; vertical-align: .05em; background: currentColor; -webkit-mask: var(--ic-star) center / contain no-repeat; mask: var(--ic-star) center / contain no-repeat; }
 @media (prefers-reduced-motion: reduce) {
   .box--services .box__list li { opacity: 1; animation: none !important; }
 }
@@ -354,4 +354,10 @@ body.about .bar { background: var(--bg); }
   .box__rows span:last-child { grid-column: 1; }
   .bts__head { grid-template-columns: 1fr; }
   .bts__strip { height: 70vh; }
+}
+
+/* Écrans en portrait (téléphones) : la photo remplit toute la hauteur */
+@media (max-aspect-ratio: 4/5) {
+  .ah__zoom { height: 100vh; height: 100lvh; }
+  .ah__photo img { object-position: 10% 50%; } /* Jean-Christophe et son ordinateur dans le cadre */
 }
